@@ -47,13 +47,13 @@ Now your API setup is ready to authenticate your API calls.
 As a developer, you can perform the following using the Card Management API:
 1. Issue New Card
 1. Block/Unblock Card
-1. Set Card Balance
+1. Set Card Limit
 1. Report Lost/Stolen Card
 
 ### Issue New Card API
 Using this API, you can send the request to issue a new card to the customer with the card type, limit, and expiry date.
-#### Operation(s) Used:
-`POST` operation only can be used.
+#### Method(s) Used:
+`POST` method only can be used.
 #### Endpoints
 `{{base_url}}/cards/issue`
 #### Response
@@ -76,8 +76,8 @@ The success response (code 200) is shown below:
 
 ### Block/Unblock API
 Using this API, you can send the request to block/unblock the payment card such as a credit or debit card issued to the customer to enhance security and provide users with control over their cards.
-#### Operation(s) Used:
-`PUT` operation only can be used.
+#### Method(s) Used:
+`PUT` method only can be used.
 #### Endpoints
 `{{base_url}}/cards/block-unblock`
 #### Response
@@ -99,9 +99,56 @@ The success response (code 200) is shown below:
 | expiryDate  | This is the Card expiry details | Mandatory| For example; 2025-12-31 |
 
 
-## Set Card Balance API
-Using this API, you can create the request to set the card maximum balance issued to the customer.
+## Set Card Limit API
+Using this API, you can send the request to set or update the daily or monthly limit associated with a payment card, such as a credit or debit card. 
+#### Method(s) Used:
+`PUT` method only can be used.
+#### Endpoints
+`{{base_url}}/cards/set-limits`
+#### Response
+The success response (code 200) is shown below:
+`{`
+    `"cardId": "ABC123",`
+    `"customerId": "123456789",`
+    `"cardType": "debit",`
+    `"dailyLimit": 500,`
+    `"monthlyLimit": 2000,`
+    `"expiryDate": "2025-12-31"`
+`}`
+#### Parameters
+| Parameters | Description | Type | Value |
+| :---:      |    :---:    | :---:| :---: |
+| cardId    | This is the 6-digit alphanumeric card identification number | Mandatory| For example; Abs123 |
+| customerID    | This is the 9-digit numeric customer identification number | Mandatory| For example; 123456789|
+| cardType   | This is the type of the card | Mandatory| For example; debit or credit |
+| dailyLimit| This is to set or update daily limit | Mandatory| For example; 500 |
+| monthlyLimit  | This is to set or update monthly limit | Mandatory| For example; 2000 |
+| expiryDate  | This is the Card expiry details | Mandatory| For example; 2025-12-31 |
+
 ## Report Lost/Stolen Card API
-Using this API, you can create the request for block/unblock the card issued to the customer.
+Using this API, you can send a request to report the loss or theft of a payment card, such as a credit or debit card to secure payment instruments. The 
+#### Method(s) Used
+`POST` method only can be used.
+#### Endpoints
+`{{base_url}}/cards/report-lost-stolen`
+#### Response
+The success response (code 200) is shown below:
+`{`
+    `"cardId": "ABC123",`
+    `"customerId": "123456789",`
+    `"cardType": "debit",`
+    `"reportType": "lost",`
+    `"expiryDate": "2025-12-31"`
+`}`
+#### Parameters
+| Parameters | Description | Type | Value |
+| :---:      |    :---:    | :---:| :---: |
+| cardId    | This is the 6-digit alphanumeric card identification number | Mandatory| For example; Abs123 |
+| customerID    | This is the 9-digit numeric customer identification number | Mandatory| For example; 123456789|
+| cardType   | This is the type of the card | Mandatory| For example; debit or credit |
+| dailyLimit| This is to set or update daily limit | Mandatory| For example; 500 |
+| monthlyLimit  | This is to set or update monthly limit | Mandatory| For example; 2000 |
+| expiryDate  | This is the Card expiry details | Mandatory| For example; 2025-12-31 |
+
 
 
