@@ -1,4 +1,4 @@
-# CMS API Documentation - Sample 
+# API Documentation - Sample 
 ## Introduction of API
 API documentation is a technical content deliverable, which contains instructions about how to access the API, authorize, and effectively use and integrate with an API. It’s kind of a manual containing all the information required to work with the API, with details about the functions, resources, request and response parameters, return types, and more. 
 
